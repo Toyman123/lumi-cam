@@ -19,6 +19,8 @@ Lumi Cam gives any photo a vintage film look in one tap. Success: choose a photo
 Film looks are previewed on the user's own photo, and the photo never leaves the device.
 
 ## Operating Context
+Phones and tablets run the app. Computers see a home page that points to the app (download button: "Coming soon") and a QR code to open it on a phone. Taking a photo uses a live in-app camera with the film look, falling back to the phone's own camera.
+
 Flow: choose or take a photo, tap a film, optionally use Adjust / Date / Frame, hold to compare with the original, save. iPhone saves through the share sheet ("Save Image"); laptops download.
 
 ## Capabilities and Constraints

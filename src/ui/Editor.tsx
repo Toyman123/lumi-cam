@@ -14,8 +14,8 @@ const STEPS: readonly Step[] = [0, 1, 2, 3, 4, 5]
 const FRAMES: readonly { id: Frame; name: string }[] = [{ id: 'none', name: 'None' }, { id: 'instant', name: 'Instant' }, { id: 'thin', name: 'Thin' }]
 const TOOLS: readonly { id: Tool; name: string }[] = [{ id: 'adjust', name: 'Adjust' }, { id: 'date', name: 'Date' }, { id: 'frame', name: 'Frame' }]
 
-export function Editor({ photo, renderer, problem, onBack }: { photo: Photo; renderer: FilmRenderer; problem: string | null; onBack: () => void }) {
-  const [film, setFilm] = useState<Film>(FILMS[0])
+export function Editor({ photo, renderer, startFilm, problem, onBack }: { photo: Photo; startFilm: Film; renderer: FilmRenderer; problem: string | null; onBack: () => void }) {
+  const [film, setFilm] = useState<Film>(startFilm)
   const [edits, setEdits] = useState<Record<string, Steps>>({})
   const [dateOn, setDateOn] = useState(false)
   const [date, setDate] = useState(() => photo.taken ?? isoDate(new Date()))

@@ -106,13 +106,20 @@ export class FilmRenderer {
   /** The working copy of the photo. The glow is always measured from this copy, so every output size gets the same glow. */
   setPhoto(photo: ImageBitmap) {
     this.photo = photo
+    this.load(photo, photo.width, photo.height)
+  }
+
+  /** Shows a moment from the live camera. */
+  setFrame(video: HTMLVideoElement) { this.load(video, video.videoWidth, video.videoHeight) }
+
+  private load(source: ImageBitmap | HTMLVideoElement, width: number, height: number) {
     const res = this.need(), gl = this.gl
     this.bind(0, res.photo)
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, photo)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, source)
     gl.generateMipmap(gl.TEXTURE_2D)
 
-    const size = (long: number) => { const s = long / Math.max(photo.width, photo.height); return [Math.max(1, Math.round(photo.width * s)), Math.max(1, Math.round(photo.height * s))] as const }
+    const size = (long: number) => { const s = long / Math.max(width, height); return [Math.max(1, Math.round(width * s)), Math.max(1, Math.round(height * s))] as const }
     const small = size(256), tiny = size(128)
     const internal = res.float ? gl.RGBA16F : gl.RGBA8, type = res.float ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE
     const temp: WebGLTexture[] = []

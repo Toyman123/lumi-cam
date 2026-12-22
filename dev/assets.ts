@@ -12,6 +12,13 @@ for (const [name, x, y, w, h, W, H] of [['home-tall', 1720, 0, 2250, 3465, 1170,
   c.getContext('2d')!.putImageData(renderer.thumbnail({ ...film, steps: { ...film.steps, grain: 1 } }, W, H), 0, 0)
   out[`src/assets/${name}.webp`] = encode(c, 'image/webp', 0.8)
 }
+const car = await createImageBitmap(await (await fetch('../test-photos/car.jpg')).blob(), { resizeWidth: 900, resizeHeight: 1350, resizeQuality: 'high' })
+renderer.setPhoto(car)
+for (const f of FILMS) {
+  const c = document.createElement('canvas'); c.width = 900; c.height = 1350
+  c.getContext('2d')!.putImageData(renderer.thumbnail(f, 900, 1350), 0, 0)
+  out[`src/assets/film-${f.id.toLowerCase()}.webp`] = encode(c, 'image/webp', 0.8)
+}
 await document.fonts.load('100px Y', 'L')
 for (const [name, size] of [['icon-512', 512], ['icon-192', 192], ['apple-touch-icon', 180]] as const) {
   const c = document.createElement('canvas'); c.width = c.height = size
