@@ -54,7 +54,7 @@ export async function loadPhoto(input: File): Promise<Photo> {
   try { full = await decode(input) } catch {
     if (!heic) throw new LoadError('damaged')
     try {
-      const { heicTo } = await import('heic-to')
+      const { heicTo } = await import('heic-to/csp')
       // Kept as a near-lossless JPEG so the export can reopen it at full size.
       file = await heicTo({ blob: input, type: 'image/jpeg', quality: 0.98 }) as Blob
       full = await decode(file)

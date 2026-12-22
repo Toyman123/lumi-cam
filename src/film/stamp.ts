@@ -13,7 +13,7 @@ export interface StampMask { data: Uint8Array; width: number; height: number; /*
 export function drawStamp(iso: string): StampMask {
   const H = 160, W = 84, T = 19, G = 4, PAD = 56, GAP = 24, SPACE = 58, SLANT = 0.1
   const text = formatStamp(iso)
-  const advance = (ch: string) => (ch === ' ' ? SPACE : ch === "'" ? 34 : ch === '1' ? T + GAP : W + GAP)
+  const advance = (ch: string) => (ch === ' ' ? SPACE : ch === "'" ? 34 : W + GAP)
   const width = Math.ceil([...text].reduce((n, ch) => n + advance(ch), 0) - GAP + PAD * 2 + H * SLANT)
   const height = H + PAD * 2
   const canvas = document.createElement('canvas')
@@ -28,7 +28,6 @@ export function drawStamp(iso: string): StampMask {
   let x = 0
   for (const ch of text) {
     if (ch === "'") poly([[x + 2, 0], [x + 20, 0], [x + 13, 42], [x + 2, 42]])
-    else if (ch === '1') { down(x + h, 0, mid); down(x + h, mid, H) }
     else for (const s of SEGMENTS[ch] ?? '') {
       if (s === 'a') across(x, h); if (s === 'g') across(x, mid); if (s === 'd') across(x, H - h)
       if (s === 'f') down(x + h, 0, mid); if (s === 'b') down(x + W - h, 0, mid)
